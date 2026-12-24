@@ -335,6 +335,9 @@
   <input type="hidden" name="source" value="homepage">
   <input type="hidden" name="_subject" value="New website enquiry - Steve's Gumby Gumby">
   <input type="hidden" name="_replyto">
+  <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  </div>
 
   <label class="sr-only" for="contact-name">Your name</label>
   <input
@@ -481,6 +484,16 @@
     const submitButton = form.querySelector('.contact-form-button');
     const status = form.querySelector('[data-form-status]');
     const originalButtonText = submitButton.textContent;
+
+    // Spam filter: bots fill the hidden field or post instantly; real messages don't need links.
+    if (form.elements._gotcha.value || performance.now() < 3000) {
+      window.location.href = '/thanks.html';
+      return;
+    }
+    if (/https?:|www\.|<a\s|\[url/i.test(form.elements.message.value)) {
+      status.textContent = 'Please remove any web links from your message and try again.';
+      return;
+    }
 
     submitButton.disabled = true;
     submitButton.setAttribute('aria-busy', 'true');
