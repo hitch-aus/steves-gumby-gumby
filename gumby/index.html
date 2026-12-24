@@ -223,7 +223,6 @@
     placeholder="Your name"
     autocomplete="name"
     required
-    data-umami-event="Contact Form Started"
   >
 
   <label class="sr-only" for="gumby-contact-email">Your email</label>
@@ -234,7 +233,6 @@
     placeholder="Your email"
     autocomplete="email"
     required
-    data-umami-event="Contact Email Field Used"
   >
 
   <label class="sr-only" for="gumby-contact-phone">Phone number (optional)</label>
@@ -251,7 +249,6 @@
     name="enquiry_type"
     id="gumby-enquiry-type"
     required
-    data-umami-event="Enquiry Type Selected"
   >
     <option value="">What are you enquiring about?</option>
     <option value="Placing an order">Placing an order</option>
@@ -263,7 +260,6 @@
   <select
     name="product"
     id="gumby-product"
-    data-umami-event="Product Selected"
   >
     <option value="">Product (optional)</option>
     <option value="Gumby Gumby">Gumby Gumby</option>
@@ -285,7 +281,6 @@
   <button
     type="submit"
     class="contact-form-button"
-    data-umami-event="Contact Form Submit"
   >
     Send message
   </button>
@@ -351,6 +346,13 @@
 
       if (response.ok) {
         status.textContent = 'Message sent. Redirecting...';
+        // Count only messages that actually went through (give the stats call up to 0.6s before leaving the page).
+        try {
+          await Promise.race([
+            window.umami?.track('Contact Sent', { type: form.elements.enquiry_type.value, product: form.elements.product.value || '-', page: location.pathname }),
+            new Promise((r) => setTimeout(r, 600))
+          ]);
+        } catch (e) {}
         window.location.href = '/thanks.html';
       } else {
         status.textContent = 'Something went wrong. Please try again, or contact us by phone or email.';

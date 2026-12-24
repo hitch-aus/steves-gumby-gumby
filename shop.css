@@ -67,6 +67,19 @@
 .shop-done .btn { margin-top: 8px; }
 .shop-muted { color: var(--muted); }
 
+/* Returning customers */
+.reorder { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 4px 0 8px; padding: 16px 22px; background: var(--panel); border: 1px solid rgba(60, 110, 71, 0.25); border-radius: var(--radius); box-shadow: var(--shadow); }
+.reorder p { margin: 0; flex: 1 1 320px; }
+.reorder strong { color: #3c6e47; }
+.shop-remember { margin: 4px 0 6px; }
+.shop-remember small { display: block; color: var(--muted); font-size: 0.85rem; }
+.shop-welcome { margin: 0 0 14px; }
+.shop-forget { padding: 0; border: 0; background: none; color: #3c6e47; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.shop-empty-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.btn-outline { background: transparent; color: #3c6e47; border: 2px solid #3c6e47; cursor: pointer; }
+.btn-outline:hover { background: #fff; transform: translateY(-2px); }
+.shop-empty .btn { font-family: inherit; cursor: pointer; }
+
 @media (max-width: 760px) {
   .flip-card-inner:has(.buy) { min-height: 420px; }
   .buy { margin-top: 10px; }

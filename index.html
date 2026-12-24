@@ -219,7 +219,7 @@
                 </div>
                 <div class="pack">200 capsule pack</div>
                 <div class="ingredients">Contains: 100% Gumby Gumby leaf <span class="latin">(<em>Pittosporum angustifolium</em>)</span></div>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Gumby Gumby More Info" aria-label="Show more info about Gumby Gumby">More info</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Gumby Gumby">More info</button>
               </div>
               <div class="product-image">
                 <img src="images/premium-gumby-gumby.webp" alt="Gumby Gumby capsules" loading="lazy" />
@@ -229,7 +229,7 @@
               <div class="product-copy back-copy">
                 <h3>Gumby Gumby</h3>
                 <p><em>Gumby Gumby is a native Australian plant with a long history of use in traditional Aboriginal bush medicine. People are drawn to it for many different reasons, and some choose to include it as part of their personal approach to wellbeing.</em></p>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Gumby Gumby Back" aria-label="Back to product info">Back</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Back to product info">Back</button>
               </div>
             </div>
           </div>
@@ -246,7 +246,7 @@
                 </div>
                 <div class="pack">200 capsule pack</div>
                 <div class="ingredients">Contains: 50% Garlic, 50% Olive Leaf (extract 5:1)</div>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Garlic Olive Leaf More Info" aria-label="Show more info about Garlic & Olive Leaf">More info</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Garlic & Olive Leaf">More info</button>
               </div>
               <div class="product-image">
                 <img src="images/garlic-olive-leaf.webp" alt="Garlic and Olive Leaf capsules" loading="lazy" />
@@ -256,7 +256,7 @@
               <div class="product-copy back-copy">
                 <h3>Garlic & Olive Leaf</h3>
                 <p><em>A blend of garlic and olive leaf, two herbs that have long been included in a wide range of traditional preparations. Many people keep this combination on hand for their own reasons and prefer to have it available when needed.</em></p>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Garlic Olive Leaf Back" aria-label="Back to product info">Back</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Back to product info">Back</button>
               </div>
             </div>
           </div>
@@ -273,7 +273,7 @@
                 </div>
                 <div class="pack">200 capsule pack</div>
                 <div class="ingredients">Contains: 70% Turmeric, 20% Cayenne Pepper, 10% Black Pepper</div>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Turmeric Blend More Info" aria-label="Show more info about Turmeric blend">More info</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Turmeric blend">More info</button>
               </div>
               <div class="product-image">
                 <img src="images/turmeric-blend.webp" alt="Turmeric blend capsules" loading="lazy" />
@@ -283,7 +283,7 @@
               <div class="product-copy back-copy">
                 <h3>Turmeric blend</h3>
                 <p><em>A traditional style blend combining turmeric, cayenne and black pepper, herbs that have often been prepared together in many herbal formulas. This blend is commonly chosen by those familiar with these ingredients and their traditional uses.</em></p>
-                <button class="flip-toggle" type="button" data-flip-toggle data-umami-event="Turmeric Blend Back" aria-label="Back to product info">Back</button>
+                <button class="flip-toggle" type="button" data-flip-toggle aria-label="Back to product info">Back</button>
               </div>
             </div>
           </div>
@@ -347,7 +347,6 @@
     placeholder="Your name"
     autocomplete="name"
     required
-    data-umami-event="Contact Form Started"
   >
 
   <label class="sr-only" for="contact-email">Your email</label>
@@ -358,7 +357,6 @@
     placeholder="Your email"
     autocomplete="email"
     required
-    data-umami-event="Contact Email Field Used"
   >
 
   <label class="sr-only" for="contact-phone">Phone number (optional)</label>
@@ -375,7 +373,6 @@
     name="enquiry_type"
     id="enquiry_type"
     required
-    data-umami-event="Enquiry Type Selected"
   >
     <option value="">What are you enquiring about?</option>
     <option value="Placing an order">Placing an order</option>
@@ -387,7 +384,6 @@
   <select
     name="product"
     id="product"
-    data-umami-event="Product Selected"
   >
     <option value="">Product (optional)</option>
     <option value="Gumby Gumby">Gumby Gumby</option>
@@ -408,7 +404,6 @@
   <button
     type="submit"
     class="contact-form-button"
-    data-umami-event="Contact Form Submit"
   >
     Send message
   </button>
@@ -443,6 +438,9 @@
 
       function setFlippedState(isFlipped) {
         card.classList.toggle('is-flipped', isFlipped);
+        if (isFlipped) {
+          try { window.umami?.track('Product Info', { product: card.querySelector('h3').textContent.trim() }); } catch (e) {}
+        }
         buttons.forEach((button) => {
           button.setAttribute('aria-expanded', String(isFlipped));
         });
@@ -515,6 +513,13 @@
 
       if (response.ok) {
         status.textContent = 'Message sent. Redirecting...';
+        // Count only messages that actually went through (give the stats call up to 0.6s before leaving the page).
+        try {
+          await Promise.race([
+            window.umami?.track('Contact Sent', { type: form.elements.enquiry_type.value, product: form.elements.product.value || '-', page: location.pathname }),
+            new Promise((r) => setTimeout(r, 600))
+          ]);
+        } catch (e) {}
         window.location.href = '/thanks.html';
       } else {
         status.textContent = 'Something went wrong. Please try again, or contact us by phone or email.';

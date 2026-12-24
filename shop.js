@@ -20,6 +20,8 @@
   };
   const STATES = ['QLD', 'NSW', 'VIC', 'TAS', 'SA', 'WA', 'NT', 'ACT'];
   const BASKET = 'sgg-basket-v1', DETAILS = 'sgg-details-v1', ATTEMPT = 'sgg-attempt-v1';
+  // Kept on the customer's own device only (never sent anywhere until they order).
+  const REMEMBER = 'sgg-remember-v1', LAST = 'sgg-last-order-v1';
 
   const $ = (s, r = document) => r.querySelector(s);
   const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null && k !== false)); return e; };
@@ -34,6 +36,14 @@
   const setBasket = (b) => { save(BASKET, b.length ? b : null); renderCount(); };
   const count = () => basket().reduce((s, l) => s + l.qty, 0);
   const subtotal = (b) => b.reduce((s, l) => s + PRODUCTS[l.sku].price * l.qty, 0);
+  const dollars = (c) => Math.round(c) / 100;
+  const lastOrder = () => { const o = load(LAST, null); const lines = (o?.lines || []).filter((l) => PRODUCTS[l.sku] && l.qty > 0); return lines.length ? { ...o, lines } : null; };
+  function orderAgain(from) {
+    const o = lastOrder(); if (!o) return;
+    o.lines.forEach((l) => add(l.sku, l.qty));
+    track('Order Again', { from, items: o.lines.reduce((s, l) => s + l.qty, 0) });
+    location.href = '/order.html';
+  }
   function add(sku, qty) {
     const b = basket(), l = b.find((x) => x.sku === sku);
     if (l) l.qty = Math.min(l.qty + qty, MAX_QTY); else b.push({ sku, qty: Math.min(qty, MAX_QTY) });
@@ -51,6 +61,13 @@
   renderCount();
   addEventListener('storage', (e) => { if (e.key === BASKET) { renderCount(); if (root && !done) render(); } });
 
+  /* ---------- contact form stats (home + Gumby pages) ---------- */
+  document.querySelectorAll('.contact-form').forEach((cf) => {
+    cf.addEventListener('focusin', () => track('Contact Form Started', { page: location.pathname }), { once: true });
+    cf.elements.enquiry_type?.addEventListener('change', (e) => e.target.value && track('Enquiry Type Selected', { type: e.target.value }));
+    cf.elements.product?.addEventListener('change', (e) => e.target.value && track('Product Selected', { product: e.target.value }));
+  });
+
   /* ---------- product cards (home page) ---------- */
   document.querySelectorAll('[data-sku]').forEach((card) => {
     const sku = card.dataset.sku, p = PRODUCTS[sku];
@@ -60,10 +77,9 @@
       ...Array.from({ length: MAX_QTY }, (_, i) => h('option', { value: i + 1, textContent: i + 1 })));
     const btn = h('button', { type: 'button', className: 'buy-add', textContent: 'Add to basket' });
     const note = h('p', { className: 'buy-note', role: 'status' });
-    btn.dataset.umamiEvent = 'Add to Basket';
-    btn.dataset.umamiEventProduct = p.name;
     btn.addEventListener('click', () => {
       add(sku, +qty.value);
+      track('Add to Basket', { product: p.name, qty: +qty.value, value: dollars(p.price * +qty.value) });
       note.innerHTML = 'Added. <a href="/order.html">View basket &rarr;</a>';
     });
     const row = h('div', { className: 'buy' }, qty, btn);
@@ -71,6 +87,14 @@
     [row, note].forEach((el) => el.addEventListener('click', (e) => e.stopPropagation()));
     copy.querySelector('.flip-toggle').before(row, note);
   });
+
+  const products = $('#products .product-meta');
+  const prev = lastOrder();
+  if (products && prev && !count()) {
+    products.after(h('div', { className: 'reorder' },
+      h('p', {}, h('strong', {}, 'Welcome back. '), 'Your last order: ', prev.lines.map((l) => `${l.qty} × ${PRODUCTS[l.sku].name}`).join(', ') + '.'),
+      h('button', { type: 'button', className: 'buy-add', textContent: 'Order the same again', onclick: () => orderAgain('home') })));
+  }
 
   /* ---------- order page ---------- */
   const root = $('#shop');
@@ -100,6 +124,8 @@
           field('State', h('select', { name: 'state', autocomplete: 'address-level1' }, ...STATES.map((s) => h('option', { value: s, textContent: s })))),
           field('Postcode', input('postcode', { autocomplete: 'postal-code', inputMode: 'numeric', maxLength: 4 })))),
       field('Note for us (optional)', h('textarea', { name: 'note', rows: 3, maxLength: 1000 })),
+      h('label', { className: 'shop-check shop-remember' }, input('remember', { type: 'checkbox', checked: true }),
+        h('span', {}, 'Remember my details on this device for next time', h('small', {}, 'Saved only in this browser. Untick on a shared computer.'))),
       h('div', { className: 'shop-hp', ariaHidden: 'true' }, h('label', {}, 'Leave this empty', input('_gotcha', { tabIndex: -1, autocomplete: 'off' }))),
       h('section', { className: 'shop-pay' },
         h('h2', {}, 'Payment'),
@@ -108,15 +134,25 @@
         h('label', { className: 'shop-check' }, input('acceptTerms', { type: 'checkbox' }), h('span', {}, `I understand payment is due within ${TERMS_DAYS} days of receiving my order.`))),
       h('p', { className: 'shop-error', role: 'alert' }),
       h('button', { type: 'submit', className: 'shop-submit' }, 'Send order'));
-    const saved = load(DETAILS, null);
+    const saved = load(DETAILS, null) || load(REMEMBER, null);
+    if (load(REMEMBER, null)) form.prepend(h('p', { className: 'shop-hint shop-welcome' }, 'Welcome back. We’ve filled in your details from last time. ',
+      h('button', { type: 'button', className: 'shop-forget', textContent: 'Forget my details', onclick: forget })));
     if (saved) for (const [k, v] of Object.entries(saved)) {
       const el = form.elements[k]; if (!el || typeof v !== 'string') continue;
       if (el instanceof RadioNodeList) { const r = [...el].find((x) => x.value === v); if (r) r.checked = true; } else el.value = v;
     }
     form.addEventListener('input', () => save(DETAILS, details()));
-    form.addEventListener('change', () => { syncAddress(); renderTotals(); });
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'delivery') track('Delivery Chosen', { delivery: e.target.value });
+      syncAddress(); renderTotals();
+    });
     form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
     syncAddress();
+  }
+  function forget() {
+    save(REMEMBER, null); save(DETAILS, null); save(LAST, null);
+    track('Forget Details');
+    form = null; render();
   }
   const details = () => Object.fromEntries(['name', 'email', 'phone', 'delivery', 'line1', 'line2', 'suburb', 'state', 'postcode', 'note'].map((k) => [k, form.elements[k].value]));
   const delivery = () => DELIVERY[form?.elements.delivery.value] || DELIVERY.post;
@@ -130,7 +166,7 @@
       return h('div', { className: 'shop-line' },
         h('div', { className: 'shop-line-name' }, h('strong', {}, p.name), h('small', {}, `${p.unit} · ${money(p.price)}`)),
         sel, h('span', { className: 'shop-amt' }, money(p.price * l.qty)),
-        h('button', { type: 'button', className: 'shop-remove', disabled: sending, textContent: 'Remove', ariaLabel: `Remove ${p.name}`, onclick: () => { setBasket(basket().filter((x) => x.sku !== l.sku)); render(); } }));
+        h('button', { type: 'button', className: 'shop-remove', disabled: sending, textContent: 'Remove', ariaLabel: `Remove ${p.name}`, onclick: () => { track('Remove from Basket', { product: p.name }); setBasket(basket().filter((x) => x.sku !== l.sku)); render(); } }));
     }));
   }
   function renderTotals() {
@@ -148,7 +184,12 @@
     if (!form) buildForm();
     root.replaceChildren(h('h1', { className: 'section-title' }, 'Your basket'));
     if (!b.length) {
-      root.append(h('div', { className: 'shop-empty' }, h('p', {}, 'Your basket is empty.'), h('a', { href: '/#products', className: 'btn btn-primary' }, 'View products')));
+      const o = lastOrder();
+      root.append(h('div', { className: 'shop-empty' }, h('p', {}, 'Your basket is empty.'),
+        o && h('p', {}, 'Your last order: ', o.lines.map((l) => `${l.qty} × ${PRODUCTS[l.sku].name}`).join(', ') + '.'),
+        h('div', { className: 'shop-empty-actions' },
+          o && h('button', { type: 'button', className: 'btn btn-primary', textContent: 'Order the same again', onclick: () => orderAgain('basket') }),
+          h('a', { href: '/#products', className: o ? 'btn btn-outline' : 'btn btn-primary' }, 'View products'))));
       return;
     }
     root.append(h('div', { className: 'shop-grid' },
@@ -196,8 +237,8 @@
     const missing = !d.name.trim() ? 'your name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) ? 'a valid email address' : !d.phone.trim() ? 'a phone number'
       : dl.needsAddress && (!d.line1.trim() || !d.suburb.trim() || !/^\d{4}$/.test(d.postcode.trim())) ? 'your full delivery address (address, suburb and 4-digit postcode)' : null;
     if (!b.length) return showError('Your basket is empty.');
-    if (missing) return showError(`Please enter ${missing}.`);
-    if (!f.acceptTerms.checked) return showError('Please tick the box to confirm the payment terms.');
+    if (missing) { track('Order Form Problem', { problem: missing.split(' (')[0] }); return showError(`Please enter ${missing}.`); }
+    if (!f.acceptTerms.checked) { track('Order Form Problem', { problem: 'payment terms box' }); return showError('Please tick the box to confirm the payment terms.'); }
 
     const lines = b.map((l) => ({ ...PRODUCTS[l.sku], sku: l.sku, qty: l.qty }));
     const sub = subtotal(b), total = sub + dl.price;
@@ -222,6 +263,8 @@
       Note: d.note.trim() || '-',
     };
 
+    const stats = { items: lines.reduce((s, l) => s + l.qty, 0), value: dollars(total), delivery: form.elements.delivery.value };
+    track('Send Order Clicked', stats);
     sending = true; showError(''); render();
     let ok = false, status = 0;
     for (const wait of [0, 2000]) {
@@ -237,15 +280,23 @@
 
     if (ok) {
       done = { orderNumber: attempt.orderNumber, lines, deliveryLabel: dl.label, deliveryPrice: dl.price, total, pickup: !dl.needsAddress };
-      track('Order Sent', { total: total / 100, items: count() });
+      // revenue + currency feed Umami's Revenue report
+      track('Order Sent', { ...stats, revenue: dollars(total), currency: 'AUD', returning: !!lastOrder() });
+      save(LAST, { date: new Date().toISOString().slice(0, 10), lines: b });
+      if (f.remember.checked) { const { note, ...keep } = d; save(REMEMBER, keep); } else { save(REMEMBER, null); save(LAST, null); }
       save(ATTEMPT, null); save(DETAILS, null); setBasket([]); form = null;
       return render();
     }
+    track('Order Failed', { status: String(status) });
     render();
     const text = [`Hello, I’d like to place this order (${attempt.orderNumber}):`, '', itemsText, '', `Delivery: ${dl.label}`, `Total: ${money(total)}`, '',
       `Name: ${d.name}`, `Phone: ${d.phone}`, address ? `Address: ${address.replace(/\n/g, ', ')}` : '', d.note ? `Note: ${d.note}` : ''].filter((x) => x !== '').join('\n');
     showError(h('span', {}, 'Sorry, your order could ', h('strong', {}, 'not'), ' be sent. Your basket is saved. Please try ', h('em', {}, 'Send order'), ' again in a moment, or ', mailtoLink(text), ` and we’ll confirm it personally. You can also call or text ${PHONE}.`));
   }
 
-  if (root) render();
+  if (root) {
+    const b = basket();
+    if (b.length) track('Basket Opened', { items: b.reduce((s, l) => s + l.qty, 0), value: dollars(subtotal(b)) });
+    render();
+  }
 })();
