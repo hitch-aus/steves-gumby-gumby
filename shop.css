@@ -67,6 +67,17 @@
 .shop-done .btn { margin-top: 8px; }
 .shop-muted { color: var(--muted); }
 
+/* FAQ (home page) */
+.faq { max-width: 760px; }
+.faq details { margin-bottom: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.faq summary { position: relative; padding: 16px 48px 16px 20px; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #3c6e47; font-size: 1.4rem; font-weight: 400; }
+.faq details[open] summary::after { content: "–"; }
+.faq summary:focus-visible { outline: 2px solid rgba(60, 110, 71, 0.35); outline-offset: 2px; border-radius: 12px; }
+.faq details p { margin: 0; padding: 0 20px 18px; color: var(--text); line-height: 1.6; }
+.faq details a { color: #3c6e47; text-decoration: underline; text-underline-offset: 2px; }
+
 /* Returning customers */
 .reorder { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 4px 0 8px; padding: 16px 22px; background: var(--panel); border: 1px solid rgba(60, 110, 71, 0.25); border-radius: var(--radius); box-shadow: var(--shadow); }
 .reorder p { margin: 0; flex: 1 1 320px; }
