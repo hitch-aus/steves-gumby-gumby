@@ -5,9 +5,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Gumby Gumby | Steve's Gumby Gumby Australia</title>
+<title>Gumby Gumby (Pittosporum angustifolium) Capsules | Steve's Gumby Gumby</title>
 <meta name="description"
-  content="Learn more about Gumby Gumby, also known as Pittosporum angustifolium, a native Australian plant prepared in small batches near Clermont, Queensland." />
+  content="About Gumby Gumby (Pittosporum angustifolium), a native Australian plant, and how we harvest and prepare it in small batches near Clermont, Queensland. 200 capsule packs, $40, order online." />
 <meta name="author" content="Steve's Gumby Gumby" />
 <meta name="robots" content="index, follow" />
 
@@ -18,6 +18,9 @@
 <meta property="og:site_name" content="Steve's Gumby Gumby" />
 <meta property="og:url" content="https://stevesgumbygumby.com/gumby/" />
 <meta property="og:image" content="https://stevesgumbygumby.com/images/gumby-leaves-hero.webp" />
+<meta property="og:image:alt" content="Fresh Gumby Gumby leaves from Clermont, Queensland" />
+<meta property="og:locale" content="en_AU" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <link rel="canonical" href="https://stevesgumbygumby.com/gumby/" />
 <link rel="icon" type="image/png" href="/images/logo.webp" />
@@ -74,22 +77,85 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Gumby Gumby Capsules (200 capsules)",
-  "image": "https://stevesgumbygumby.com/images/premium-gumby-gumby.webp",
-  "description": "200 capsule pack containing 100% Gumby Gumby leaf (Pittosporum angustifolium), prepared in small batches near Clermont, Queensland.",
-  "brand": {
-    "@type": "Brand",
-    "name": "Steve's Gumby Gumby"
-  },
-  "offers": {
-  "@type": "Offer",
-  "url": "https://stevesgumbygumby.com/gumby/",
-  "priceCurrency": "AUD",
-  "price": "40.00",
-  "availability": "https://schema.org/InStock",
-  "priceValidUntil": "2026-12-31"
-}
+  "@graph": [
+    {
+      "@type": "OnlineStore",
+      "@id": "https://stevesgumbygumby.com/#business",
+      "name": "Steve's Gumby Gumby",
+      "url": "https://stevesgumbygumby.com/",
+      "logo": "https://stevesgumbygumby.com/images/logo.webp",
+      "image": "https://stevesgumbygumby.com/images/gumby-leaves-hero.webp",
+      "email": "orders@stevesgumbygumby.com",
+      "telephone": "+61 400 508 309",
+      "taxID": "ABN 72 404 996 357",
+      "address": {
+        "@type": "PostalAddress",
+        "postOfficeBoxNumber": "PO Box 184",
+        "addressLocality": "Clermont",
+        "addressRegion": "QLD",
+        "postalCode": "4721",
+        "addressCountry": "AU"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Australia"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://stevesgumbygumby.com/#gumby-gumby",
+      "sku": "gumby-gumby",
+      "name": "Gumby Gumby capsules (200 capsule pack)",
+      "image": "https://stevesgumbygumby.com/images/premium-gumby-gumby.webp",
+      "description": "200 capsule pack of size 00 capsules containing 100% Gumby Gumby leaf (Pittosporum angustifolium), harvested near Clermont, Queensland and prepared in small batches.",
+      "url": "https://stevesgumbygumby.com/gumby/",
+      "brand": {
+        "@type": "Brand",
+        "name": "Steve's Gumby Gumby"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://stevesgumbygumby.com/gumby/",
+        "priceCurrency": "AUD",
+        "price": "40.00",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "priceValidUntil": "2027-12-31",
+        "seller": {
+          "@id": "https://stevesgumbygumby.com/#business"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "10.00",
+            "currency": "AUD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU"
+          }
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stevesgumbygumby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gumby Gumby",
+          "item": "https://stevesgumbygumby.com/gumby/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -99,7 +165,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/">
-        <img src="/images/logo.webp" alt="Steve's Gumby Gumby logo" class="logo">
+        <img width="351" height="334" src="/images/logo.webp" alt="Steve's Gumby Gumby logo" class="logo">
         Steve's Gumby Gumby
       </a>
       <nav class="nav" aria-label="Primary">
@@ -113,7 +179,7 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="hero-bg">
-        <img src="/images/gumby-leaves-hero.webp" alt="Fresh Gumby Gumby leaves from Clermont, Queensland" />
+        <img width="1292" height="1650" src="/images/gumby-leaves-hero.webp" alt="Fresh Gumby Gumby leaves from Clermont, Queensland" fetchpriority="high" />
       </div>
       <div class="hero-content">
         <h1>Gumby Gumby</h1>
@@ -121,7 +187,7 @@
           <em>Pittosporum angustifolium</em></p>
         <div class="hero-buttons">
           <a href="/" class="btn btn-secondary">Back to home</a>
-          <a href="/#contact" class="btn btn-primary">Contact</a>
+          <a href="/#products" class="btn btn-primary" data-add-sku="gumby-gumby">Order now</a>
         </div>
       </div>
     </section>
@@ -147,7 +213,7 @@
         </div>
 
         <div class="gumby-divider" style="margin-top: 36px; margin-bottom: 36px;">
-          <img src="/images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
+          <img width="493" height="111" src="/images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
         </div>
 
         <h2 class="section-title">How we prepare it</h2>
@@ -167,22 +233,26 @@
         </div>
 
         <div class="gumby-divider" style="margin-top: 36px; margin-bottom: 36px;">
-          <img src="/images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
+          <img width="493" height="111" src="/images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
         </div>
 
         <h2 class="section-title">Availability</h2>
 
         <div class="approach">
           <p>
-            Our website is for information only. Orders are not placed through the website.
+            Gumby Gumby capsules come in 200 capsule packs for $40. You can order online and pay when you receive your order, within 14 days.
           </p>
 
           <p>
-            If you would like to enquire about Gumby Gumby capsules, please contact us directly by phone, text or email.
+            We ship across Australia for a flat rate of $10, or you can pick up locally in Rubyvale. Prefer to order by phone, text or email? That’s fine too.
           </p>
 
           <p>
-            <a href="/">View our homepage</a> or <a href="/#contact">go to contact details</a>.
+            <a href="/#products" class="btn btn-primary" data-add-sku="gumby-gumby">Add to basket · $40</a>
+          </p>
+
+          <p>
+            <a href="/#products">See all our products</a> or <a href="#contact">get in touch</a>.
           </p>
         </div>
       </div>
@@ -193,7 +263,7 @@
     <div class="contact-brand">Steve's Gumby Gumby</div>
 
     <div class="contact-meta" style="max-width: 600px; margin: 6px auto 24px; padding: 0 20px; line-height: 1.6;">
-  Orders are not placed through this website. Please contact James or Tash directly by phone, text or email to arrange your order, or send us a message below if you’d like to ask a question or arrange an order.
+  Order online, or contact James or Tash directly by phone, text or email to arrange your order. You can also send us a message below if you’d like to ask a question.
 </div>
 
     <div class="contact-links">
@@ -288,7 +358,7 @@
 </form>
 
     <div class="contact-info-wrapper">
-      <img src="/images/logo.webp" alt="Steve's Gumby Gumby Logo" class="contact-logo" loading="lazy">
+      <img width="351" height="334" src="/images/logo.webp" alt="Steve's Gumby Gumby Logo" class="contact-logo" loading="lazy">
 
       <div class="contact-details">
         <div class="contact-meta">

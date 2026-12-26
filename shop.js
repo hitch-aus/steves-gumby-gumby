@@ -68,6 +68,17 @@
     cf.elements.product?.addEventListener('change', (e) => e.target.value && track('Product Selected', { product: e.target.value }));
   });
 
+  /* ---------- "Order now" links (e.g. Gumby Gumby page): add one and open the basket ---------- */
+  document.querySelectorAll('[data-add-sku]').forEach((a) => {
+    const p = PRODUCTS[a.dataset.addSku]; if (!p) return;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      add(a.dataset.addSku, 1);
+      track('Add to Basket', { product: p.name, qty: 1, value: dollars(p.price), from: location.pathname });
+      location.href = '/order.html';
+    });
+  });
+
   /* ---------- product cards (home page) ---------- */
   document.querySelectorAll('[data-sku]').forEach((card) => {
     const sku = card.dataset.sku, p = PRODUCTS[sku];

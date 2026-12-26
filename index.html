@@ -15,9 +15,9 @@
 <!-- umami tag -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="03a95c8d-c876-46a6-98cc-812f60736de4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gumby Gumby Capsules - Steve's Gumby Gumby Australia</title>
+<title>Gumby Gumby Capsules, Order Online | Steve's Gumby Gumby Australia</title>
 <meta name="description"
-  content="Gumby Gumby capsules made from 100% Gumby Gumby leaf (Pittosporum angustifolium), a native Australian bushfood, prepared in Clermont Queensland." />
+  content="Gumby Gumby capsules made from 100% Gumby Gumby leaf (Pittosporum angustifolium), a native Australian bushfood, prepared in Clermont, Queensland. Order online: 200 capsules $40, flat $10 shipping Australia-wide." />
 <meta name="author" content="Steve's Gumby Gumby" />
 <meta name="google-site-verification" content="NRbT7FtsJwof7ALLgpfnWnp4af-YBBJ0Q4hUIQhBTkg" />
 <meta property="og:title" content="Steve's Gumby Gumby | Gumby Gumby Capsules Australia" />
@@ -28,6 +28,9 @@
 <meta name="robots" content="index, follow" />
 <meta property="og:url" content="https://stevesgumbygumby.com" />
 <meta property="og:image" content="https://stevesgumbygumby.com/images/gumby-leaves-hero.webp" />
+<meta property="og:image:alt" content="Fresh Gumby Gumby leaves from Clermont, Queensland" />
+<meta property="og:locale" content="en_AU" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://stevesgumbygumby.com" />
 <link rel="icon" type="image/png" href="images/logo.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,70 +76,166 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@type": "Product",
-        "availability": "https://schema.org/InStock",
-        "name": "Gumby Gumby capsules",
-        "image": "https://stevesgumbygumby.com/images/premium-gumby-gumby.webp",
-        "description": "200 capsule pack containing 100% Gumby Gumby leaf (Pittosporum angustifolium).",
-        "brand": {
-          "@type": "Brand",
-          "name": "Steve's Gumby Gumby"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "AUD",
-          "price": "40.00",
-          "availability": "https://schema.org/InStock"
-        }
+      "@type": "OnlineStore",
+      "@id": "https://stevesgumbygumby.com/#business",
+      "name": "Steve's Gumby Gumby",
+      "url": "https://stevesgumbygumby.com/",
+      "logo": "https://stevesgumbygumby.com/images/logo.webp",
+      "image": "https://stevesgumbygumby.com/images/gumby-leaves-hero.webp",
+      "email": "orders@stevesgumbygumby.com",
+      "telephone": "+61 400 508 309",
+      "taxID": "ABN 72 404 996 357",
+      "address": {
+        "@type": "PostalAddress",
+        "postOfficeBoxNumber": "PO Box 184",
+        "addressLocality": "Clermont",
+        "addressRegion": "QLD",
+        "postalCode": "4721",
+        "addressCountry": "AU"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Australia"
       }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Product",
-        "availability": "https://schema.org/InStock",
-        "name": "Garlic & Olive Leaf blend capsules",
-        "image": "https://stevesgumbygumby.com/images/garlic-olive-leaf.webp",
-        "description": "200 capsule pack containing 50% Garlic, 50% Olive Leaf.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Steve's Gumby Gumby"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "AUD",
-          "price": "30.00",
-          "availability": "https://schema.org/InStock"
-        }
+      "@type": "WebSite",
+      "@id": "https://stevesgumbygumby.com/#website",
+      "name": "Steve's Gumby Gumby",
+      "url": "https://stevesgumbygumby.com/",
+      "publisher": {
+        "@id": "https://stevesgumbygumby.com/#business"
       }
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Product",
-        "availability": "https://schema.org/InStock",
-        "name": "Turmeric blend capsules",
-        "image": "https://stevesgumbygumby.com/images/turmeric-blend.webp",
-        "description": "200 capsule pack containing 70% Turmeric, 20% Cayenne Pepper, 10% Black Pepper.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Steve's Gumby Gumby"
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "@id": "https://stevesgumbygumby.com/#gumby-gumby",
+            "sku": "gumby-gumby",
+            "name": "Gumby Gumby capsules (200 capsule pack)",
+            "image": "https://stevesgumbygumby.com/images/premium-gumby-gumby.webp",
+            "description": "200 capsule pack of size 00 capsules containing 100% Gumby Gumby leaf (Pittosporum angustifolium), harvested near Clermont, Queensland and prepared in small batches.",
+            "url": "https://stevesgumbygumby.com/gumby/",
+            "brand": {
+              "@type": "Brand",
+              "name": "Steve's Gumby Gumby"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://stevesgumbygumby.com/gumby/",
+              "priceCurrency": "AUD",
+              "price": "40.00",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "priceValidUntil": "2027-12-31",
+              "seller": {
+                "@id": "https://stevesgumbygumby.com/#business"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "10.00",
+                  "currency": "AUD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "AU"
+                }
+              }
+            }
+          }
         },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "AUD",
-          "price": "35.00",
-          "availability": "https://schema.org/InStock"
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "@id": "https://stevesgumbygumby.com/#garlic-olive-leaf",
+            "sku": "garlic-olive-leaf",
+            "name": "Garlic & Olive Leaf capsules (200 capsule pack)",
+            "image": "https://stevesgumbygumby.com/images/garlic-olive-leaf.webp",
+            "description": "200 capsule pack of size 00 capsules containing 50% Garlic, 50% Olive Leaf (extract 5:1).",
+            "url": "https://stevesgumbygumby.com/#products",
+            "brand": {
+              "@type": "Brand",
+              "name": "Steve's Gumby Gumby"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://stevesgumbygumby.com/#products",
+              "priceCurrency": "AUD",
+              "price": "30.00",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "priceValidUntil": "2027-12-31",
+              "seller": {
+                "@id": "https://stevesgumbygumby.com/#business"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "10.00",
+                  "currency": "AUD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "AU"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "@id": "https://stevesgumbygumby.com/#turmeric-blend",
+            "sku": "turmeric-blend",
+            "name": "Turmeric blend capsules (200 capsule pack)",
+            "image": "https://stevesgumbygumby.com/images/turmeric-blend.webp",
+            "description": "200 capsule pack of size 00 capsules containing 70% Turmeric, 20% Cayenne Pepper, 10% Black Pepper.",
+            "url": "https://stevesgumbygumby.com/#products",
+            "brand": {
+              "@type": "Brand",
+              "name": "Steve's Gumby Gumby"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://stevesgumbygumby.com/#products",
+              "priceCurrency": "AUD",
+              "price": "35.00",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "priceValidUntil": "2027-12-31",
+              "seller": {
+                "@id": "https://stevesgumbygumby.com/#business"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "10.00",
+                  "currency": "AUD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "AU"
+                }
+              }
+            }
+          }
         }
-      }
+      ]
     }
   ]
 }
@@ -148,7 +247,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#top">
-        <img src="images/logo.webp" alt="Steve's Gumby Gumby logo" class="logo">
+        <img width="351" height="334" src="images/logo.webp" alt="Steve's Gumby Gumby logo" class="logo">
         Steve's Gumby Gumby
       </a>
       <nav class="nav" aria-label="Primary">
@@ -162,7 +261,7 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="hero-bg">
-        <img src="images/gumby-leaves-hero.webp" alt="Fresh Gumby Gumby leaves from Clermont, Queensland" />
+        <img width="1292" height="1650" src="images/gumby-leaves-hero.webp" alt="Fresh Gumby Gumby leaves from Clermont, Queensland" fetchpriority="high" />
       </div>
       <div class="hero-content">
         <h1>Steve's Gumby Gumby</h1>
@@ -188,7 +287,7 @@
         </div>
 
         <div class="gumby-divider">
-          <img src="images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
+          <img width="493" height="111" src="images/leaf-divider.webp" alt="Gumby Gumby botanical divider" loading="lazy">
         </div>
       </div>
     </section>
@@ -222,7 +321,7 @@
                 <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Gumby Gumby">More info</button>
               </div>
               <div class="product-image">
-                <img src="images/premium-gumby-gumby.webp" alt="Gumby Gumby capsules" loading="lazy" />
+                <img width="1010" height="1008" src="images/premium-gumby-gumby.webp" alt="Gumby Gumby capsules" loading="lazy" />
               </div>
             </div>
             <div class="flip-card-face flip-card-back">
@@ -249,7 +348,7 @@
                 <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Garlic & Olive Leaf">More info</button>
               </div>
               <div class="product-image">
-                <img src="images/garlic-olive-leaf.webp" alt="Garlic and Olive Leaf capsules" loading="lazy" />
+                <img width="1012" height="1010" src="images/garlic-olive-leaf.webp" alt="Garlic and Olive Leaf capsules" loading="lazy" />
               </div>
             </div>
             <div class="flip-card-face flip-card-back">
@@ -276,7 +375,7 @@
                 <button class="flip-toggle" type="button" data-flip-toggle aria-label="Show more info about Turmeric blend">More info</button>
               </div>
               <div class="product-image">
-                <img src="images/turmeric-blend.webp" alt="Turmeric blend capsules" loading="lazy" />
+                <img width="1012" height="1008" src="images/turmeric-blend.webp" alt="Turmeric blend capsules" loading="lazy" />
               </div>
             </div>
             <div class="flip-card-face flip-card-back">
@@ -299,13 +398,13 @@
         <div class="gallery-grid">
           <figure class="gallery-card">
             <div class="gallery-media">
-              <img src="images/gumby-tree.webp"
+              <img width="2206" height="1644" src="images/gumby-tree.webp"
                 alt="Gumby Gumby tree (Pittosporum angustifolium) growing in Queensland, Australia" loading="lazy" />
             </div>
           </figure>
           <figure class="gallery-card">
             <div class="gallery-media">
-              <img src="images/gumby-leaves.webp" alt="Harvested Gumby Gumby leaves" loading="lazy" />
+              <img width="1504" height="1660" src="images/gumby-leaves.webp" alt="Harvested Gumby Gumby leaves" loading="lazy" />
             </div>
           </figure>
         </div>
@@ -411,7 +510,7 @@
 </form>
 
     <div class="contact-info-wrapper">
-      <img src="images/logo.webp" alt="Steve's Gumby Gumby Logo" class="contact-logo" loading="lazy">
+      <img width="351" height="334" src="images/logo.webp" alt="Steve's Gumby Gumby Logo" class="contact-logo" loading="lazy">
 
       <div class="contact-details">
         <div class="contact-meta">
